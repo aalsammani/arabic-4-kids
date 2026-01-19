@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلّم العربية - Arabic Learning for Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4ECDC4;
+            --primary-pink: #FF6B9D;
+            --primary-yellow: #FFE66D;
+            --primary-orange: #FF8C42;
+            --primary-purple: #A66CFF;
+            --primary-green: #7ED957;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --font-arabic: 'Tajawal', 'Baloo Bhaijaan 2', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-arabic);
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #d299c2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating Decorations */
+        .floating-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .star {
+            font-size: 2rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            font-family: var(--font-arabic);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(166, 108, 255, 0.4);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px solid var(--primary-yellow);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-blue));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .stars-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFB800;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #333;
+            text-shadow: 3px 3px 0 var(--primary-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.3rem;
+            color: #666;
+        }
+
+        /* Home Section */
+        .home-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--card-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .category-card .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .category-card h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Letters Section */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+        }
+
+        .letter-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .letter-card:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .letter-card.learned {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+        }
+
+        .letter-card .letter {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #333;
+            line-height: 1;
+        }
+
+        .letter-card .letter-name {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .letter-card .check-mark {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary-green);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .letter-card.learned .check-mark {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Letter Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #f0f0f0;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        .modal-letter {
+            font-size: 10rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .modal-forms {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .form-box {
+            background: #f8f8f8;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .form-box .form-letter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .form-box .form-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .word-examples {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .word-card {
+            background: linear-gradient(135deg, #fff5f5, #fff0f8);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            min-width: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .word-card:hover {
+            transform: scale(1.1);
+        }
+
+        .word-card .emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .word-card .word {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .play-sound-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-arabic);
+        }
+
+        .play-sound-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.4);
+        }
+
+        .learn-btn {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-arabic);
+        }
+
+        .learn-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Numbers Section */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .number-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+
+        .number-card:hover {
+            transform: translateY(-10px) rotate(5deg);
+        }
+
+        .number-card .arabic-num {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .number-card .english-num {
+            font-size: 1.5rem;
+            color: #999;
+        }
+
+        .number-card .word {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .number-card .dots {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .number-card .dot {
+            width: 15px;
+            height: 15px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+        }
+
+        /* Colors Section */
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .color-card {
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: scale(1.05);
+        }
+
+        .color-card:hover::after {
+            opacity: 1;
+        }
+
+        .color-card .color-name {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .color-card .color-english {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Animals Section */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+
+        .animal-card:hover {
+            transform: scale(1.05);
+        }
+
+        .animal-card .emoji {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .animal-card:hover .emoji {
+            transform: scale(1.2);
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: scale(1.2) rotate(0); }
+            25% { transform: scale(1.2) rotate(-10deg); }
+            75% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .animal-card .name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .animal-card .english-name {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        /* Games Section */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+            border: 4px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-purple);
+        }
+
+        .game-card .game-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-card p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Quiz Game */
+        .quiz-container {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+
+        .quiz-progress {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .quiz-question {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question .big-letter {
+            font-size: 8rem;
+            font-weight: 700;
+            color: #333;
+            line-height: 1;
+        }
+
+        .quiz-question .question-text {
+            font-size: 1.5rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            background: #f8f8f8;
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-arabic);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-purple);
+            background: #f0f0ff;
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            border-color: var(--primary-green);
+            animation: correctPulse 0.5s ease;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-color: var(--primary-pink);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Memory Game */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #a8ff78, #78ffd6);
+            pointer-events: none;
+        }
+
+        .memory-card .card-back {
+            font-size: 2rem;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .results-screen .trophy {
+            font-size: 8rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .results-screen h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 1rem 0;
+        }
+
+        .results-screen .score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .results-screen .stars-earned {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .play-again-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-arabic);
+        }
+
+        .play-again-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(166, 108, 255, 0.4);
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: white;
+            border: 3px solid #e0e0e0;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-arabic);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-yellow);
+            top: -10px;
+            animation: confettiFall 3s linear forwards;
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                top: 100vh;
+                transform: rotate(720deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title h1 {
+                font-size: 2rem;
+            }
+
+            .letters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 1rem;
+            }
+
+            .letter-card .letter {
+                font-size: 2.5rem;
+            }
+
+            .modal-letter {
+                font-size: 6rem;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Celebration overlay */
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .celebration-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+        }
+
+        .celebration-content .big-star {
+            font-size: 10rem;
+            animation: spin 1s ease;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0) scale(0); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        .celebration-content h2 {
+            font-size: 3rem;
+            margin: 1rem 0;
+        }
+
+        .celebration-content p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Decorations -->
+    <div class="floating-decoration star" style="top: 10%; left: 5%; animation-delay: 0s;">⭐</div>
+    <div class="floating-decoration star" style="top: 20%; right: 10%; animation-delay: 1s;">🌟</div>
+    <div class="floating-decoration star" style="top: 60%; left: 8%; animation-delay: 2s;">✨</div>
+    <div class="floating-decoration star" style="top: 80%; right: 5%; animation-delay: 0.5s;">💫</div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">🎨 تعلّم العربية</div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-section="home">🏠 الرئيسية</button>
+            <button class="nav-btn" data-section="letters">أ ب ت الحروف</button>
+            <button class="nav-btn" data-section="numbers">١٢٣ الأرقام</button>
+            <button class="nav-btn" data-section="colors">🎨 الألوان</button>
+            <button class="nav-btn" data-section="animals">🦁 الحيوانات</button>
+            <button class="nav-btn" data-section="games">🎮 الألعاب</button>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <span>تقدّمك:</span>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="stars-count">
+            <span>⭐</span>
+            <span id="totalStars">0</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="section-title">
+                <h1>🌟 مرحباً بك في عالم اللغة العربية! 🌟</h1>
+                <p>اختر ما تريد تعلّمه اليوم</p>
+            </div>
+            <div class="home-section">
+                <div class="category-card" data-section="letters" style="--card-color: #FF6B9D;">
+                    <span class="icon">🔤</span>
+                    <h2>الحروف الهجائية</h2>
+                    <p>تعلّم الـ 28 حرفاً عربياً</p>
+                </div>
+                <div class="category-card" data-section="numbers" style="--card-color: #4ECDC4;">
+                    <span class="icon">🔢</span>
+                    <h2>الأرقام العربية</h2>
+                    <p>تعلّم العدّ من ١ إلى ١٠</p>
+                </div>
+                <div class="category-card" data-section="colors" style="--card-color: #FFE66D;">
+                    <span class="icon">🎨</span>
+                    <h2>الألوان</h2>
+                    <p>تعرّف على الألوان بالعربية</p>
+                </div>
+                <div class="category-card" data-section="animals" style="--card-color: #7ED957;">
+                    <span class="icon">🦁</span>
+                    <h2>الحيوانات</h2>
+                    <p>تعلّم أسماء الحيوانات</p>
+                </div>
+                <div class="category-card" data-section="fruits" style="--card-color: #FF8C42;">
+                    <span class="icon">🍎</span>
+                    <h2>الفواكه والخضروات</h2>
+                    <p>تعرّف على الفواكه والخضروات</p>
+                </div>
+                <div class="category-card" data-section="games" style="--card-color: #A66CFF;">
+                    <span class="icon">🎮</span>
+                    <h2>الألعاب التعليمية</h2>
+                    <p>العب وتعلّم بالمرح</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letters Section -->
+        <section id="letters" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🔤 الحروف الهجائية العربية</h1>
+                <p>اضغط على أي حرف لتتعلّمه</p>
+            </div>
+            <div class="letters-grid" id="lettersGrid"></div>
+        </section>
+
+        <!-- Numbers Section -->
+        <section id="numbers" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🔢 الأرقام العربية</h1>
+                <p>تعلّم الأرقام من واحد إلى عشرة</p>
+            </div>
+            <div class="numbers-grid" id="numbersGrid"></div>
+        </section>
+
+        <!-- Colors Section -->
+        <section id="colors" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🎨 الألوان</h1>
+                <p>تعرّف على الألوان الجميلة</p>
+            </div>
+            <div class="colors-grid" id="colorsGrid"></div>
+        </section>
+
+        <!-- Animals Section -->
+        <section id="animals" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🦁 الحيوانات</h1>
+                <p>تعرّف على أسماء الحيوانات</p>
+            </div>
+            <div class="animals-grid" id="animalsGrid"></div>
+        </section>
+
+        <!-- Fruits Section -->
+        <section id="fruits" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🍎 الفواكه والخضروات</h1>
+                <p>تعرّف على الفواكه والخضروات اللذيذة</p>
+            </div>
+            <div class="animals-grid" id="fruitsGrid"></div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <button class="back-btn" data-section="home">→ العودة للرئيسية</button>
+            <div class="section-title">
+                <h1>🎮 الألعاب التعليمية</h1>
+                <p>تعلّم وأنت تلعب!</p>
+            </div>
+            <div class="games-grid">
+                <div class="game-card" onclick="startQuizGame()">
+                    <div class="game-icon">❓</div>
+                    <h3>لعبة الأسئلة</h3>
+                    <p>اختبر معرفتك بالحروف والأرقام</p>
+                </div>
+                <div class="game-card" onclick="startMemoryGame()">
+                    <div class="game-icon">🧠</div>
+                    <h3>لعبة الذاكرة</h3>
+                    <p>طابق الحروف المتشابهة</p>
+                </div>
+                <div class="game-card" onclick="startMatchGame()">
+                    <div class="game-icon">🔗</div>
+                    <h3>لعبة التوصيل</h3>
+                    <p>وصّل الحرف بالصورة المناسبة</p>
+                </div>
+            </div>
+            <div id="gameArea" style="margin-top: 2rem;"></div>
+        </section>
+
+    </main>
+
+    <!-- Letter Modal -->
+    <div class="modal-overlay" id="letterModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-letter" id="modalLetter"></div>
+            <h2 id="modalLetterName"></h2>
+            <div class="modal-forms" id="modalForms"></div>
+            <div class="word-examples" id="wordExamples"></div>
+            <button class="play-sound-btn" onclick="playLetterSound()">🔊 استمع للنطق</button>
+            <button class="learn-btn" onclick="markAsLearned()">✓ تعلّمت هذا الحرف!</button>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="celebration-content">
+            <div class="big-star">⭐</div>
+            <h2>أحسنت! ممتاز!</h2>
+            <p>لقد حصلت على نجمة جديدة!</p>
+        </div>
+    </div>
+
+    <script>
+        // Arabic Letters Data - Corrected and Complete
+        const arabicLetters = [
+            { letter: 'أ', name: 'ألِف', forms: { isolated: 'ا', initial: 'ا', medial: 'ـا', final: 'ـا' }, words: [{ word: 'أَسَد', emoji: '🦁' }, { word: 'أَرْنَب', emoji: '🐰' }, { word: 'أَنَاناس', emoji: '🍍' }] },
+            { letter: 'ب', name: 'باء', forms: { isolated: 'ب', initial: 'بـ', medial: 'ـبـ', final: 'ـب' }, words: [{ word: 'بَيْت', emoji: '🏠' }, { word: 'بَطَّة', emoji: '🦆' }, { word: 'بُرْتُقال', emoji: '🍊' }] },
+            { letter: 'ت', name: 'تاء', forms: { isolated: 'ت', initial: 'تـ', medial: 'ـتـ', final: 'ـت' }, words: [{ word: 'تُفَّاح', emoji: '🍎' }, { word: 'تَمْر', emoji: '🌴' }, { word: 'تاج', emoji: '👑' }] },
+            { letter: 'ث', name: 'ثاء', forms: { isolated: 'ث', initial: 'ثـ', medial: 'ـثـ', final: 'ـث' }, words: [{ word: 'ثَعْلَب', emoji: '🦊' }, { word: 'ثَوْب', emoji: '👗' }, { word: 'ثَلْج', emoji: '❄️' }] },
+            { letter: 'ج', name: 'جيم', forms: { isolated: 'ج', initial: 'جـ', medial: 'ـجـ', final: 'ـج' }, words: [{ word: 'جَمَل', emoji: '🐪' }, { word: 'جَزَر', emoji: '🥕' }, { word: 'جَبَل', emoji: '⛰️' }] },
+            { letter: 'ح', name: 'حاء', forms: { isolated: 'ح', initial: 'حـ', medial: 'ـحـ', final: 'ـح' }, words: [{ word: 'حِصان', emoji: '🐴' }, { word: 'حَليب', emoji: '🥛' }, { word: 'حوت', emoji: '🐋' }] },
+            { letter: 'خ', name: 'خاء', forms: { isolated: 'خ', initial: 'خـ', medial: 'ـخـ', final: 'ـخ' }, words: [{ word: 'خَروف', emoji: '🐑' }, { word: 'خُبْز', emoji: '🍞' }, { word: 'خِيار', emoji: '🥒' }] },
+            { letter: 'د', name: 'دال', forms: { isolated: 'د', initial: 'د', medial: 'ـد', final: 'ـد' }, words: [{ word: 'دُبّ', emoji: '🐻' }, { word: 'دَجاجَة', emoji: '🐔' }, { word: 'دَلْو', emoji: '🪣' }] },
+            { letter: 'ذ', name: 'ذال', forms: { isolated: 'ذ', initial: 'ذ', medial: 'ـذ', final: 'ـذ' }, words: [{ word: 'ذِئْب', emoji: '🐺' }, { word: 'ذُرَة', emoji: '🌽' }, { word: 'ذَهَب', emoji: '🥇' }] },
+            { letter: 'ر', name: 'راء', forms: { isolated: 'ر', initial: 'ر', medial: 'ـر', final: 'ـر' }, words: [{ word: 'رُمَّان', emoji: '🍎' }, { word: 'رَجُل', emoji: '👨' }, { word: 'رِيشَة', emoji: '🪶' }] },
+            { letter: 'ز', name: 'زاي', forms: { isolated: 'ز', initial: 'ز', medial: 'ـز', final: 'ـز' }, words: [{ word: 'زَرافَة', emoji: '🦒' }, { word: 'زَهْرَة', emoji: '🌸' }, { word: 'زَيْتون', emoji: '🫒' }] },
+            { letter: 'س', name: 'سين', forms: { isolated: 'س', initial: 'سـ', medial: 'ـسـ', final: 'ـس' }, words: [{ word: 'سَمَكَة', emoji: '🐟' }, { word: 'سَيَّارَة', emoji: '🚗' }, { word: 'سَاعَة', emoji: '⏰' }] },
+            { letter: 'ش', name: 'شين', forms: { isolated: 'ش', initial: 'شـ', medial: 'ـشـ', final: 'ـش' }, words: [{ word: 'شَمْس', emoji: '☀️' }, { word: 'شَجَرَة', emoji: '🌳' }, { word: 'شَطِيرَة', emoji: '🥪' }] },
+            { letter: 'ص', name: 'صاد', forms: { isolated: 'ص', initial: 'صـ', medial: 'ـصـ', final: 'ـص' }, words: [{ word: 'صَقْر', emoji: '🦅' }, { word: 'صاروخ', emoji: '🚀' }, { word: 'صَحْن', emoji: '🍽️' }] },
+            { letter: 'ض', name: 'ضاد', forms: { isolated: 'ض', initial: 'ضـ', medial: 'ـضـ', final: 'ـض' }, words: [{ word: 'ضِفْدَع', emoji: '🐸' }, { word: 'ضَوْء', emoji: '💡' }, { word: 'ضَبْع', emoji: '🦡' }] },
+            { letter: 'ط', name: 'طاء', forms: { isolated: 'ط', initial: 'طـ', medial: 'ـطـ', final: 'ـط' }, words: [{ word: 'طائِر', emoji: '🐦' }, { word: 'طَماطِم', emoji: '🍅' }, { word: 'طاوُوس', emoji: '🦚' }] },
+            { letter: 'ظ', name: 'ظاء', forms: { isolated: 'ظ', initial: 'ظـ', medial: 'ـظـ', final: 'ـظ' }, words: [{ word: 'ظَرْف', emoji: '✉️' }, { word: 'ظِلّ', emoji: '👤' }, { word: 'ظَبْي', emoji: '🦌' }] },
+            { letter: 'ع', name: 'عين', forms: { isolated: 'ع', initial: 'عـ', medial: 'ـعـ', final: 'ـع' }, words: [{ word: 'عِنَب', emoji: '🍇' }, { word: 'عَين', emoji: '👁️' }, { word: 'عَسَل', emoji: '🍯' }] },
+            { letter: 'غ', name: 'غين', forms: { isolated: 'غ', initial: 'غـ', medial: 'ـغـ', final: 'ـغ' }, words: [{ word: 'غَزال', emoji: '🦌' }, { word: 'غُراب', emoji: '🐦‍⬛' }, { word: 'غَيْمَة', emoji: '☁️' }] },
+            { letter: 'ف', name: 'فاء', forms: { isolated: 'ف', initial: 'فـ', medial: 'ـفـ', final: 'ـف' }, words: [{ word: 'فِيل', emoji: '🐘' }, { word: 'فَراشَة', emoji: '🦋' }, { word: 'فَراوِلَة', emoji: '🍓' }] },
+            { letter: 'ق', name: 'قاف', forms: { isolated: 'ق', initial: 'قـ', medial: 'ـقـ', final: 'ـق' }, words: [{ word: 'قِرْد', emoji: '🐒' }, { word: 'قَمَر', emoji: '🌙' }, { word: 'قِطَّة', emoji: '🐱' }] },
+            { letter: 'ك', name: 'كاف', forms: { isolated: 'ك', initial: 'كـ', medial: 'ـكـ', final: 'ـك' }, words: [{ word: 'كَلْب', emoji: '🐕' }, { word: 'كِتاب', emoji: '📚' }, { word: 'كُرَة', emoji: '⚽' }] },
+            { letter: 'ل', name: 'لام', forms: { isolated: 'ل', initial: 'لـ', medial: 'ـلـ', final: 'ـل' }, words: [{ word: 'لَيْمون', emoji: '🍋' }, { word: 'لَعْبَة', emoji: '🧸' }, { word: 'لُؤْلُؤ', emoji: '🦪' }] },
+            { letter: 'م', name: 'ميم', forms: { isolated: 'م', initial: 'مـ', medial: 'ـمـ', final: 'ـم' }, words: [{ word: 'مَوْز', emoji: '🍌' }, { word: 'مَنْزِل', emoji: '🏡' }, { word: 'مِفْتاح', emoji: '🔑' }] },
+            { letter: 'ن', name: 'نون', forms: { isolated: 'ن', initial: 'نـ', medial: 'ـنـ', final: 'ـن' }, words: [{ word: 'نَحْلَة', emoji: '🐝' }, { word: 'نَجْمَة', emoji: '⭐' }, { word: 'نَمِر', emoji: '🐅' }] },
+            { letter: 'هـ', name: 'هاء', forms: { isolated: 'هـ', initial: 'هـ', medial: 'ـهـ', final: 'ـه' }, words: [{ word: 'هِلال', emoji: '🌙' }, { word: 'هاتِف', emoji: '📱' }, { word: 'هَدِيَّة', emoji: '🎁' }] },
+            { letter: 'و', name: 'واو', forms: { isolated: 'و', initial: 'و', medial: 'ـو', final: 'ـو' }, words: [{ word: 'وَرْدَة', emoji: '🌹' }, { word: 'وَجْه', emoji: '😊' }, { word: 'وِعاء', emoji: '🥣' }] },
+            { letter: 'ي', name: 'ياء', forms: { isolated: 'ي', initial: 'يـ', medial: 'ـيـ', final: 'ـي' }, words: [{ word: 'يَد', emoji: '✋' }, { word: 'يَقْطين', emoji: '🎃' }, { word: 'يَمامَة', emoji: '🕊️' }] }
+        ];
+
+        // Arabic Numbers Data
+        const arabicNumbers = [
+            { arabic: '١', english: '1', word: 'واحِد', count: 1 },
+            { arabic: '٢', english: '2', word: 'اِثْنان', count: 2 },
+            { arabic: '٣', english: '3', word: 'ثَلاثَة', count: 3 },
+            { arabic: '٤', english: '4', word: 'أَرْبَعَة', count: 4 },
+            { arabic: '٥', english: '5', word: 'خَمْسَة', count: 5 },
+            { arabic: '٦', english: '6', word: 'سِتَّة', count: 6 },
+            { arabic: '٧', english: '7', word: 'سَبْعَة', count: 7 },
+            { arabic: '٨', english: '8', word: 'ثَمانِيَة', count: 8 },
+            { arabic: '٩', english: '9', word: 'تِسْعَة', count: 9 },
+            { arabic: '١٠', english: '10', word: 'عَشَرَة', count: 10 }
+        ];
+
+        // Colors Data
+        const arabicColors = [
+            { name: 'أَحْمَر', english: 'Red', color: '#E74C3C' },
+            { name: 'أَزْرَق', english: 'Blue', color: '#3498DB' },
+            { name: 'أَصْفَر', english: 'Yellow', color: '#F1C40F' },
+            { name: 'أَخْضَر', english: 'Green', color: '#27AE60' },
+            { name: 'بُرْتُقالِيّ', english: 'Orange', color: '#E67E22' },
+            { name: 'بَنَفْسَجِيّ', english: 'Purple', color: '#9B59B6' },
+            { name: 'وَرْدِيّ', english: 'Pink', color: '#FF6B9D' },
+            { name: 'بُنِّيّ', english: 'Brown', color: '#8B4513' },
+            { name: 'أَسْوَد', english: 'Black', color: '#2C3E50' },
+            { name: 'أَبْيَض', english: 'White', color: '#ECF0F1', textColor: '#333' },
+            { name: 'رَمادِيّ', english: 'Gray', color: '#95A5A6' },
+            { name: 'ذَهَبِيّ', english: 'Gold', color: '#FFD700' }
+        ];
+
+        // Animals Data
+        const arabicAnimals = [
+            { name: 'أَسَد', english: 'Lion', emoji: '🦁' },
+            { name: 'فِيل', english: 'Elephant', emoji: '🐘' },
+            { name: 'زَرافَة', english: 'Giraffe', emoji: '🦒' },
+            { name: 'قِرْد', english: 'Monkey', emoji: '🐒' },
+            { name: 'نَمِر', english: 'Tiger', emoji: '🐅' },
+            { name: 'دُبّ', english: 'Bear', emoji: '🐻' },
+            { name: 'أَرْنَب', english: 'Rabbit', emoji: '🐰' },
+            { name: 'قِطَّة', english: 'Cat', emoji: '🐱' },
+            { name: 'كَلْب', english: 'Dog', emoji: '🐕' },
+            { name: 'حِصان', english: 'Horse', emoji: '🐴' },
+            { name: 'بَقَرَة', english: 'Cow', emoji: '🐄' },
+            { name: 'خَروف', english: 'Sheep', emoji: '🐑' },
+            { name: 'دَجاجَة', english: 'Chicken', emoji: '🐔' },
+            { name: 'بَطَّة', english: 'Duck', emoji: '🦆' },
+            { name: 'سَمَكَة', english: 'Fish', emoji: '🐟' },
+            { name: 'فَراشَة', english: 'Butterfly', emoji: '🦋' },
+            { name: 'نَحْلَة', english: 'Bee', emoji: '🐝' },
+            { name: 'طائِر', english: 'Bird', emoji: '🐦' }
+        ];
+
+        // Fruits and Vegetables Data
+        const arabicFruits = [
+            { name: 'تُفَّاحَة', english: 'Apple', emoji: '🍎' },
+            { name: 'مَوْزَة', english: 'Banana', emoji: '🍌' },
+            { name: 'بُرْتُقالَة', english: 'Orange', emoji: '🍊' },
+            { name: 'عِنَب', english: 'Grapes', emoji: '🍇' },
+            { name: 'فَراوِلَة', english: 'Strawberry', emoji: '🍓' },
+            { name: 'بِطِّيخ', english: 'Watermelon', emoji: '🍉' },
+            { name: 'أَناناس', english: 'Pineapple', emoji: '🍍' },
+            { name: 'لَيْمون', english: 'Lemon', emoji: '🍋' },
+            { name: 'جَزَر', english: 'Carrot', emoji: '🥕' },
+            { name: 'طَماطِم', english: 'Tomato', emoji: '🍅' },
+            { name: 'خِيار', english: 'Cucumber', emoji: '🥒' },
+            { name: 'بَطاطا', english: 'Potato', emoji: '🥔' },
+            { name: 'بَصَل', english: 'Onion', emoji: '🧅' },
+            { name: 'ذُرَة', english: 'Corn', emoji: '🌽' },
+            { name: 'فُلْفُل', english: 'Pepper', emoji: '🫑' },
+            { name: 'باذِنْجان', english: 'Eggplant', emoji: '🍆' }
+        ];
+
+        // State
+        let currentLetter = null;
+        let learnedLetters = JSON.parse(localStorage.getItem('learnedLetters')) || [];
+        let totalStars = parseInt(localStorage.getItem('totalStars')) || 0;
+        let quizScore = 0;
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLetters();
+            renderNumbers();
+            renderColors();
+            renderAnimals();
+            renderFruits();
+            updateProgress();
+            setupNavigation();
+        });
+
+        // Setup Navigation
+        function setupNavigation() {
+            document.querySelectorAll('[data-section]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const section = btn.dataset.section;
+                    showSection(section);
+                    
+                    // Update active nav button
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelector(`.nav-btn[data-section="${section}"]`)?.classList.add('active');
+                });
+            });
+        }
+
+        // Show Section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId)?.classList.add('active');
+            
+            // Clear game area when navigating
+            document.getElementById('gameArea').innerHTML = '';
+        }
+
+        // Render Letters
+        function renderLetters() {
+            const grid = document.getElementById('lettersGrid');
+            grid.innerHTML = arabicLetters.map((l, i) => `
+                <div class="letter-card ${learnedLetters.includes(i) ? 'learned' : ''}" onclick="openLetterModal(${i})">
+                    <span class="letter">${l.letter}</span>
+                    <span class="letter-name">${l.name}</span>
+                    <span class="check-mark">✓</span>
+                </div>
+            `).join('');
+        }
+
+        // Render Numbers
+        function renderNumbers() {
+            const grid = document.getElementById('numbersGrid');
+            grid.innerHTML = arabicNumbers.map(n => `
+                <div class="number-card" onclick="speakText('${n.word}')">
+                    <div class="arabic-num">${n.arabic}</div>
+                    <div class="english-num">${n.english}</div>
+                    <div class="word">${n.word}</div>
+                    <div class="dots">
+                        ${'<div class="dot"></div>'.repeat(n.count)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Colors
+        function renderColors() {
+            const grid = document.getElementById('colorsGrid');
+            grid.innerHTML = arabicColors.map(c => `
+                <div class="color-card" style="background: ${c.color}; color: ${c.textColor || 'white'}" onclick="speakText('${c.name}')">
+                    <div class="color-name">${c.name}</div>
+                    <div class="color-english">${c.english}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Animals
+        function renderAnimals() {
+            const grid = document.getElementById('animalsGrid');
+            grid.innerHTML = arabicAnimals.map(a => `
+                <div class="animal-card" onclick="speakText('${a.name}')">
+                    <span class="emoji">${a.emoji}</span>
+                    <div class="name">${a.name}</div>
+                    <div class="english-name">${a.english}</div>
+                </div>
+            `).join('');
+        }
+
+        // Render Fruits
+        function renderFruits() {
+            const grid = document.getElementById('fruitsGrid');
+            grid.innerHTML = arabicFruits.map(f => `
+                <div class="animal-card" onclick="speakText('${f.name}')">
+                    <span class="emoji">${f.emoji}</span>
+                    <div class="name">${f.name}</div>
+                    <div class="english-name">${f.english}</div>
+                </div>
+            `).join('');
+        }
+
+        // Open Letter Modal
+        function openLetterModal(index) {
+            currentLetter = index;
+            const letter = arabicLetters[index];
+            
+            document.getElementById('modalLetter').textContent = letter.letter;
+            document.getElementById('modalLetterName').textContent = `حَرْف ${letter.name}`;
+            
+            document.getElementById('modalForms').innerHTML = `
+                <div class="form-box">
+                    <div class="form-letter">${letter.forms.isolated}</div>
+                    <div class="form-label">مُنْفَرِد</div>
+                </div>
+                <div class="form-box">
+                    <div class="form-letter">${letter.forms.initial}</div>
+                    <div class="form-label">أَوَّل الكَلِمَة</div>
+                </div>
+                <div class="form-box">
+                    <div class="form-letter">${letter.forms.medial}</div>
+                    <div class="form-label">وَسَط الكَلِمَة</div>
+                </div>
+                <div class="form-box">
+                    <div class="form-letter">${letter.forms.final}</div>
+                    <div class="form-label">آخِر الكَلِمَة</div>
+                </div>
+            `;
+            
+            document.getElementById('wordExamples').innerHTML = letter.words.map(w => `
+                <div class="word-card" onclick="speakText('${w.word}')">
+                    <span class="emoji">${w.emoji}</span>
+                    <span class="word">${w.word}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('letterModal').classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('letterModal').classList.remove('active');
+        }
+
+        // Play Letter Sound
+        function playLetterSound() {
+            if (currentLetter !== null) {
+                const letter = arabicLetters[currentLetter];
+                speakText(letter.name);
+            }
+        }
+
+        // Speak Text using Web Speech API
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Mark Letter as Learned
+        function markAsLearned() {
+            if (currentLetter !== null && !learnedLetters.includes(currentLetter)) {
+                learnedLetters.push(currentLetter);
+                localStorage.setItem('learnedLetters', JSON.stringify(learnedLetters));
+                totalStars++;
+                localStorage.setItem('totalStars', totalStars);
+                
+                renderLetters();
+                updateProgress();
+                showCelebration();
+                closeModal();
+            } else {
+                closeModal();
+            }
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const progress = (learnedLetters.length / arabicLetters.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('totalStars').textContent = totalStars;
+        }
+
+        // Show Celebration
+        function showCelebration() {
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.add('active');
+            createConfetti();
+            
+            setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 2000);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#4ECDC4', '#FFE66D', '#A66CFF', '#7ED957'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Quiz Game
+        function startQuizGame() {
+            quizScore = 0;
+            currentQuizIndex = 0;
+            quizQuestions = generateQuizQuestions(10);
+            renderQuizQuestion();
+        }
+
+        function generateQuizQuestions(count) {
+            const questions = [];
+            const types = ['letter-name', 'number-word', 'color', 'animal'];
+            
+            for (let i = 0; i < count; i++) {
+                const type = types[Math.floor(Math.random() * types.length)];
+                
+                if (type === 'letter-name') {
+                    const letterIndex = Math.floor(Math.random() * arabicLetters.length);
+                    const correctLetter = arabicLetters[letterIndex];
+                    const options = [correctLetter.name];
+                    
+                    while (options.length < 4) {
+                        const randomLetter = arabicLetters[Math.floor(Math.random() * arabicLetters.length)];
+                        if (!options.includes(randomLetter.name)) {
+                            options.push(randomLetter.name);
+                        }
+                    }
+                    
+                    questions.push({
+                        type: 'letter',
+                        display: correctLetter.letter,
+                        question: 'ما اسم هذا الحرف؟',
+                        correct: correctLetter.name,
+                        options: shuffleArray(options)
+                    });
+                } else if (type === 'number-word') {
+                    const numIndex = Math.floor(Math.random() * arabicNumbers.length);
+                    const correctNum = arabicNumbers[numIndex];
+                    const options = [correctNum.word];
+                    
+                    while (options.length < 4) {
+                        const randomNum = arabicNumbers[Math.floor(Math.random() * arabicNumbers.length)];
+                        if (!options.includes(randomNum.word)) {
+                            options.push(randomNum.word);
+                        }
+                    }
+                    
+                    questions.push({
+                        type: 'number',
+                        display: correctNum.arabic,
+                        question: 'كيف نقرأ هذا الرقم؟',
+                        correct: correctNum.word,
+                        options: shuffleArray(options)
+                    });
+                } else if (type === 'animal') {
+                    const animalIndex = Math.floor(Math.random() * arabicAnimals.length);
+                    const correctAnimal = arabicAnimals[animalIndex];
+                    const options = [correctAnimal.name];
+                    
+                    while (options.length < 4) {
+                        const randomAnimal = arabicAnimals[Math.floor(Math.random() * arabicAnimals.length)];
+                        if (!options.includes(randomAnimal.name)) {
+                            options.push(randomAnimal.name);
+                        }
+                    }
+                    
+                    questions.push({
+                        type: 'animal',
+                        display: correctAnimal.emoji,
+                        question: 'ما اسم هذا الحيوان؟',
+                        correct: correctAnimal.name,
+                        options: shuffleArray(options)
+                    });
+                } else {
+                    const colorIndex = Math.floor(Math.random() * arabicColors.length);
+                    const correctColor = arabicColors[colorIndex];
+                    const options = [correctColor.name];
+                    
+                    while (options.length < 4) {
+                        const randomColor = arabicColors[Math.floor(Math.random() * arabicColors.length)];
+                        if (!options.includes(randomColor.name)) {
+                            options.push(randomColor.name);
+                        }
+                    }
+                    
+                    questions.push({
+                        type: 'color',
+                        display: '●',
+                        displayColor: correctColor.color,
+                        question: 'ما اسم هذا اللون؟',
+                        correct: correctColor.name,
+                        options: shuffleArray(options)
+                    });
+                }
+            }
+            
+            return questions;
+        }
+
+        function renderQuizQuestion() {
+            const gameArea = document.getElementById('gameArea');
+            
+            if (currentQuizIndex >= quizQuestions.length) {
+                // Show results
+                const earnedStars = Math.floor(quizScore / 2);
+                totalStars += earnedStars;
+                localStorage.setItem('totalStars', totalStars);
+                updateProgress();
+                
+                gameArea.innerHTML = `
+                    <div class="quiz-container">
+                        <div class="results-screen">
+                            <div class="trophy">🏆</div>
+                            <h2>أحسنت! انتهت اللعبة!</h2>
+                            <div class="score">${quizScore} / ${quizQuestions.length}</div>
+                            <div class="stars-earned">${'⭐'.repeat(earnedStars)}</div>
+                            <p>لقد حصلت على ${earnedStars} نجوم!</p>
+                            <button class="play-again-btn" onclick="startQuizGame()">🔄 العب مرة أخرى</button>
+                        </div>
+                    </div>
+                `;
+                
+                if (quizScore >= 7) createConfetti();
+                return;
+            }
+            
+            const q = quizQuestions[currentQuizIndex];
+            
+            gameArea.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div class="quiz-score">النتيجة: ${quizScore}</div>
+                        <div class="quiz-progress">${currentQuizIndex + 1} / ${quizQuestions.length}</div>
+                    </div>
+                    <div class="quiz-question">
+                        <div class="big-letter" style="${q.displayColor ? `color: ${q.displayColor}; font-size: 10rem;` : ''}">${q.display}</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>
+                    <div class="quiz-options">
+                        ${q.options.map(opt => `
+                            <button class="quiz-option" onclick="checkAnswer(this, '${opt}', '${q.correct}')">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(btn, selected, correct) {
+            const buttons = document.querySelectorAll('.quiz-option');
+            buttons.forEach(b => b.disabled = true);
+            
+            if (selected === correct) {
+                btn.classList.add('correct');
+                quizScore++;
+                speakText('أحسنت');
+            } else {
+                btn.classList.add('wrong');
+                buttons.forEach(b => {
+                    if (b.textContent === correct) b.classList.add('correct');
+                });
+                speakText('حاول مرة أخرى');
+            }
+            
+            setTimeout(() => {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            }, 1500);
+        }
+
+        // Memory Game
+        function startMemoryGame() {
+            matchedPairs = 0;
+            flippedCards = [];
+            
+            // Select 6 random letters for 12 cards (6 pairs)
+            const selectedLetters = shuffleArray([...arabicLetters]).slice(0, 6);
+            memoryCards = shuffleArray([...selectedLetters, ...selectedLetters].map((l, i) => ({
+                id: i,
+                letter: l.letter,
+                matched: false
+            })));
+            
+            renderMemoryGame();
+        }
+
+        function renderMemoryGame() {
+            const gameArea = document.getElementById('gameArea');
+            
+            if (matchedPairs === 6) {
+                const earnedStars = 3;
+                totalStars += earnedStars;
+                localStorage.setItem('totalStars', totalStars);
+                updateProgress();
+                createConfetti();
+                
+                gameArea.innerHTML = `
+                    <div class="quiz-container">
+                        <div class="results-screen">
+                            <div class="trophy">🎉</div>
+                            <h2>رائع! وجدت كل الأزواج!</h2>
+                            <div class="stars-earned">⭐⭐⭐</div>
+                            <p>لقد حصلت على ${earnedStars} نجوم!</p>
+                            <button class="play-again-btn" onclick="startMemoryGame()">🔄 العب مرة أخرى</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            gameArea.innerHTML = `
+                <div class="quiz-container">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">🧠 لعبة الذاكرة - طابق الحروف المتشابهة</h2>
+                    <div class="memory-grid">
+                        ${memoryCards.map((card, i) => `
+                            <div class="memory-card ${card.matched ? 'matched' : ''} ${flippedCards.includes(i) ? 'flipped' : ''}" 
+                                 onclick="flipCard(${i})"
+                                 data-index="${i}">
+                                ${flippedCards.includes(i) || card.matched ? card.letter : '<span class="card-back">؟</span>'}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function flipCard(index) {
+            if (flippedCards.length >= 2 || flippedCards.includes(index) || memoryCards[index].matched) {
+                return;
+            }
+            
+            flippedCards.push(index);
+            renderMemoryGame();
+            
+            if (flippedCards.length === 2) {
+                const [first, second] = flippedCards;
+                
+                if (memoryCards[first].letter === memoryCards[second].letter) {
+                    memoryCards[first].matched = true;
+                    memoryCards[second].matched = true;
+                    matchedPairs++;
+                    flippedCards = [];
+                    speakText('أحسنت');
+                    setTimeout(renderMemoryGame, 300);
+                } else {
+                    setTimeout(() => {
+                        flippedCards = [];
+                        renderMemoryGame();
+                    }, 1000);
+                }
+            }
+        }
+
+        // Match Game
+        function startMatchGame() {
+            const selectedItems = shuffleArray([...arabicLetters]).slice(0, 4);
+            const shuffledWords = shuffleArray(selectedItems.map(l => l.words[0]));
+            
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = `
+                <div class="quiz-container">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">🔗 وصّل الحرف بالكلمة المناسبة</h2>
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;">
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            ${selectedItems.map((l, i) => `
+                                <div class="letter-card" style="cursor: pointer; background: ${i === 0 ? '#e0e0ff' : 'white'}" 
+                                     onclick="selectLetter(this, '${l.letter}')" data-letter="${l.letter}">
+                                    <span class="letter" style="font-size: 3rem;">${l.letter}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            ${shuffledWords.map(w => `
+                                <div class="word-card" style="cursor: pointer; min-width: 150px;" 
+                                     onclick="selectWord(this, '${w.word}', '${w.emoji}')" data-word="${w.word}">
+                                    <span class="emoji" style="font-size: 2.5rem;">${w.emoji}</span>
+                                    <span class="word" style="font-size: 1.2rem;">${w.word}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 2rem; color: #666;">اختر حرفاً ثم اختر الكلمة التي تبدأ به</p>
+                </div>
+            `;
+            
+            window.selectedMatchLetter = selectedItems[0].letter;
+            window.matchItems = selectedItems;
+            window.matchScore = 0;
+        }
+
+        function selectLetter(el, letter) {
+            document.querySelectorAll('.letter-card').forEach(c => c.style.background = 'white');
+            el.style.background = '#e0e0ff';
+            window.selectedMatchLetter = letter;
+        }
+
+        function selectWord(el, word, emoji) {
+            if (!window.selectedMatchLetter) return;
+            
+            const matchItem = window.matchItems.find(l => l.letter === window.selectedMatchLetter);
+            const isCorrect = matchItem && matchItem.words[0].word === word;
+            
+            if (isCorrect) {
+                el.style.background = 'linear-gradient(135deg, #a8ff78, #78ffd6)';
+                el.style.pointerEvents = 'none';
+                
+                const letterCard = document.querySelector(`[data-letter="${window.selectedMatchLetter}"]`);
+                letterCard.style.background = 'linear-gradient(135deg, #a8ff78, #78ffd6)';
+                letterCard.style.pointerEvents = 'none';
+                
+                window.matchScore++;
+                speakText('أحسنت');
+                
+                if (window.matchScore === 4) {
+                    setTimeout(() => {
+                        totalStars += 2;
+                        localStorage.setItem('totalStars', totalStars);
+                        updateProgress();
+                        createConfetti();
+                        
+                        document.getElementById('gameArea').innerHTML = `
+                            <div class="quiz-container">
+                                <div class="results-screen">
+                                    <div class="trophy">🌟</div>
+                                    <h2>ممتاز! أكملت كل التوصيلات!</h2>
+                                    <div class="stars-earned">⭐⭐</div>
+                                    <button class="play-again-btn" onclick="startMatchGame()">🔄 العب مرة أخرى</button>
+                                </div>
+                            </div>
+                        `;
+                    }, 500);
+                }
+            } else {
+                el.style.background = 'linear-gradient(135deg, #ff9a9e, #fecfef)';
+                setTimeout(() => {
+                    el.style.background = 'white';
+                }, 500);
+            }
+        }
+
+        // Utility Functions
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Close modal on outside click
+        document.getElementById('letterModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('letterModal')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
